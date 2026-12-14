@@ -5,5 +5,5 @@ const { class: cls, height = 40 } = Astro.props;
 const width = Math.round((height * 180) / 50);
 ---
 <a href="#top" class:list={["logo", cls]}>
-  <img src="/logo-logos-it-academy.svg" width={width} height={height} alt="Logos IT Academy — на початок сторінки" data-rec="SPD-R004" />
+  <img src={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}logo-logos-it-academy.svg`} width={width} height={height} alt="Logos IT Academy — на початок сторінки" data-rec="SPD-R004" />
 </a>
