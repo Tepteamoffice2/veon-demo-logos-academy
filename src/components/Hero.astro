@@ -1,0 +1,40 @@
+---
+// #top — headline, one sentence, call / Viber, soft link to the free intro course (#vstup); then one overview bar on the month ruler 0–6 and the cities line.
+import Section from "./Section.astro";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+import TrackScale from "./TrackScale.astro";
+import { sales, viber } from "../data/site";
+
+---
+<Section id="top" class="hero" rec="UX-R001,UX-R006,SPD-R002,G-R003,AUD-R002">
+  <div class="container">
+    <h1 class="hero__title" data-rec="SEO-R003">IT-курси з нуля&nbsp;— професія за 3–6 місяців</h1>
+    <div class="hero__body">
+      <p class="hero__lead">Вісім програм для дорослих, які змінюють професію. Logos IT Academy навчає з 2011 року, а перші три дні&nbsp;— безкоштовно.</p>
+      <div class="hero__actions">
+        <Button href={sales.tel} icon="phone" class="hero__call">Подзвонити</Button>
+        <Button href={viber} variant="secondary" icon="chat">Написати у Viber</Button>
+        <a class="text-link hero__try" href="#vstup">
+        <span>Спробувати безкоштовно</span>
+          <Icon name="down" size={18} />
+        </a>
+      </div>
+    </div>
+
+    <figure class="overview" data-reveal>
+      <p class="visually-hidden">Спершу безкоштовний вступний курс на 3 дні, потім програма на 3, 4 або 6 місяців.</p>
+      <p class="overview__name">Шлях до професії</p>
+      <div class="track overview__track" aria-hidden="true">
+        <span class="track__grid"></span>
+        <span class="track__bar track__bar--free" style="--i:0"></span>
+        <span class="track__bar" style="--m:3;--i:1"></span>
+        <span class="overview__range" style="--i:2"></span>
+        <span class="overview__tag">3 дні безкоштовно</span>
+      </div>
+      <p class="overview__dur">3–6 міс.</p>
+      <TrackScale class="overview__scale" />
+      <figcaption class="overview__cities">Львів, Київ, Харків: комплексні програми онлайн, у&nbsp;Харкові також стаціонарно.</figcaption>
+    </figure>
+  </div>
+</Section>

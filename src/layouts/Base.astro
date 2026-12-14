@@ -1,0 +1,38 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+import "../styles/site.css";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; }
+const { lang, title, description, canonical } = Astro.props;
+---
+<!doctype html>
+<html lang={lang} data-rec="SEO-R004,SPD-R005">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title data-rec="SEO-R001">{title}</title>
+    <meta name="description" content={description} data-rec="SEO-R002" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#F5F8FA" />
+    <meta name="robots" content="noindex" />
+    <link rel="preload" href="/fonts/geologica-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin data-rec="SPD-R001" />
+    <link rel="icon" href="/logo-logos-it-academy.svg" type="image/svg+xml" />
+    <slot name="head" />
+    <style is:global>
+      html, body { overflow-x: clip; }
+    </style>
+  </head>
+  <body data-rec="SPD-R003,G-R004,AUD-R001">
+    <a class="skip-link" href="#main">{lang.startsWith("uk") ? "До змісту" : lang.startsWith("ru") ? "К содержанию" : "Skip to content"}</a>
+    <slot name="header" />
+    <main id="main"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+  </body>
+</html>

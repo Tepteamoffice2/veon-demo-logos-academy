@@ -1,0 +1,9 @@
+---
+// Month labels over the ruler (decorative; every row says its duration in text).
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+const marks = [0, 1, 2, 3, 4, 5, 6];
+---
+<div class:list={["track-scale", cls]} aria-hidden="true">
+  {marks.map((m) => <span class:list={["track-scale__mark", { "track-scale__mark--first": m === 0, "track-scale__mark--last": m === 6, "track-scale__mark--minor": m % 3 !== 0 }]} style={`--k:${m}`}>{m === 6 ? "6 міс." : m}</span>)}
+</div>

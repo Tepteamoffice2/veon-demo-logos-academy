@@ -1,0 +1,14 @@
+---
+// One row of the month ruler: a lead-in zone ("3 дні") and six equal month tracks.
+// `months` → blue paid-programme bar; `free` → green lead-in bar; `soon` → dashed outline, no length.
+// The bar is drawn at full length; growth is a transform (scaleX) only, so layout never shifts.
+interface Props { months?: number | null; free?: boolean; soon?: boolean; index?: number; class?: string }
+const { months = null, free = false, soon = false, index = 0, class: cls } = Astro.props;
+const style = `--m:${months ?? 0};--i:${index}`;
+---
+<div class:list={["track", cls]} style={style} aria-hidden="true">
+  <span class="track__grid"></span>
+  {free && <span class="track__bar track__bar--free"></span>}
+  {months !== null && !free && <span class="track__bar"></span>}
+  {soon && <span class="track__soon"></span>}
+</div>

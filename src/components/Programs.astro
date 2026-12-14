@@ -1,0 +1,55 @@
+---
+// #profesii — the catalogue as rows on the shared month ruler (no cards). Filter: radio buttons + CSS, works without scripts.
+import Section from "./Section.astro";
+import Track from "./Track.astro";
+import TrackScale from "./TrackScale.astro";
+import FutureLink from "./FutureLink.astro";
+import { programs, categories } from "../data/site";
+
+const word = (m: number) => (m === 1 ? "місяць" : m < 5 ? "місяці" : "місяців");
+---
+<Section id="profesii" class="section programs" rec="UX-R003">
+  <div class="container">
+    <h2 class="section__title">Від 3 до 6 місяців на професію</h2>
+    <p class="section__intro">Довжина смуги дорівнює тривалості програми: порівнюйте одним поглядом.</p>
+
+    <div class="catalog" data-reveal>
+      <fieldset class="filter">
+        <legend class="visually-hidden">Напрям навчання</legend>
+        <div class="filter__list">
+          {categories.map((c, i) => (
+            <label class="filter__item">
+              <input class="filter__input" type="radio" name="napryam" value={c.id} checked={i === 0} />
+              <span class="filter__label">{c.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="ruler ruler--catalog">
+        <div class="ruler__head" aria-hidden="true">
+          <span></span>
+          <TrackScale />
+          <span></span>
+        </div>
+        <ul class="ruler__rows" role="list">
+          {programs.map((p, i) => (
+            <li class:list={["ruler__row", "program", { "program--soon": p.months === null }]} data-cat={p.cat ?? "none"}>
+              <h3 class="ruler__name program__name">{p.name}</h3>
+              <Track months={p.months} soon={p.months === null} index={i} />
+              <p class="ruler__dur program__dur">
+                {p.months !== null ? <span class="num">{p.months} міс.</span> : <span class="program__soon">незабаром</span>}
+                {p.months !== null && <span class="visually-hidden">({p.months} {word(p.months)})</span>}
+              </p>
+              {p.months !== null && (
+                <div class="program__more">
+                  <FutureLink note="Розділ у розробці">Детальніше<span class="visually-hidden"> про {p.name}</span></FutureLink>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</Section>

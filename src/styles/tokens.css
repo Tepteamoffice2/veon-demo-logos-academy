@@ -1,0 +1,118 @@
+/* Hallmark · shape: month-ruler · genre: modern-minimal · theme: custom · job: book · idea: "Путь в IT измеряется в месяцах — и Logos показывает каждый" · vibe: "точно, по месяцам, честно, спокойно"
+ * paper: #F5F8FA · accent: #0A5CA8 · display: Geologica · body: Onest · hero: H1 и кнопки над линейкой месяцев 0–6 на всю ширину · nav: светлая шапка с номером и Viber · footer: светлый, логотип и реквизиты · imagery: none · signature: полосы программ на общей шкале месяцев
+ * axes: light/geometric-sans/chromatic-blue · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (no client photography), the month ruler and the real durations carry the imagery instead */
+/* Hallmark · waive 77 · #inshi-napryamy is two short rows at 1440 · concept.md §8.2 asks for a short quiet block so kids and English do not pull adults away from the main path (ux/demo-home.md §10 п. 6) */
+/* Hallmark · waive 78 · h2 39px under an 84px H1 · concept.md §8.4 type scale (14/17/20/25/39/84): the month ruler and big facts (3 дні, 80%, phone at 96px) carry the mass between heads */
+/* Hallmark · answer F20 · .hero__actions = two buttons + the text link «Спробувати безкоштовно» · the third item is a quiet link to #vstup, not a third button; it reads as the end of the row, not an orphan */
+/* Hallmark · answer F4 · .btn--primary on light, .btn--on-dark only inside the dark #kontakty block · concept.md §5: one filled action per screen, green is the brand CTA on dark */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md), filled from design/concept.md §8.13. */
+/* Client design tokens — ONLY from design/concept.md §8.3–8.5 (veon-concept: colors, fonts). */
+
+/* Fonts: self-hosted woff2 (SIL OFL 1.1), subsets latin + cyrillic + cyrillic-ext; і ї є ґ ʼ checked. */
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("/fonts/geologica-cyrillic-700-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("/fonts/geologica-cyrillic-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("/fonts/geologica-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/fonts/onest-cyrillic-400-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/fonts/onest-cyrillic-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/fonts/onest-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("/fonts/onest-cyrillic-600-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("/fonts/onest-cyrillic-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("/fonts/onest-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Metric-matched fallbacks (measured from the woff2 files against Arial) — no layout shift on swap. */
+@font-face { font-family: "Geologica Fallback"; src: local("Arial Bold"), local("Arial"); font-weight: 700;
+  size-adjust: 105.7%; ascent-override: 92.2%; descent-override: 26%; line-gap-override: 0%; }
+@font-face { font-family: "Onest Fallback"; src: local("Arial"); size-adjust: 103.2%;
+  ascent-override: 94%; descent-override: 29.6%; line-gap-override: 0%; }
+
+:root {
+  /* Paper and ink */
+  --color-bg: #F5F8FA;
+  --color-surface: #E4ECF2;
+  --color-well-free: #EAF3E6;
+  --color-text: #0F2236;
+  --color-text-muted: #46596C;
+  /* Action */
+  --color-primary: #0A5CA8;
+  --color-primary-hover: #084B8A;
+  --color-on-primary: #F5F8FA; /* paper-tinted white: 6,33:1 on #0A5CA8 (Hallmark 7b) */
+  --color-accent: var(--color-primary); /* base focus ring on light */
+  /* Colour as data: blue = paid programmes, green = free intro course */
+  --color-brand-blue: #1E8FE1;
+  --color-brand-green: #3DBB1F;
+  --color-brand-green-hover: color-mix(in srgb, var(--color-brand-green) 82%, var(--color-on-primary));
+  --color-green-ink: #1B7310;
+  /* Dark block (#kontakty) */
+  --color-dark: #0F2236;
+  --color-text-on-dark: #F5F8FA;
+  --color-muted-on-dark: #A9B8C6;
+  --color-rule-on-dark: color-mix(in srgb, var(--color-muted-on-dark) 28%, var(--color-dark));
+  /* Hairlines and ticks (decorative; meaning is always duplicated by text) */
+  --color-rule: #C3D0DA;
+  --color-focus: #0A5CA8;
+  --color-focus-on-dark: #3DBB1F;
+
+  /* Type */
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "Onest", "Onest Fallback", system-ui, sans-serif;
+  --fs-meta: 0.875rem;   /* 14 */
+  --fs-body: 1.0625rem;  /* 17 */
+  --fs-lead: 1.25rem;    /* 20 */
+  --fs-h3: 1.5625rem;    /* 25 */
+  --fs-h2: clamp(1.875rem, 1.4rem + 1.6vw, 2.4375rem); /* 30 → 39 */
+  --fs-display: clamp(2.5rem, 1.1rem + 5.2vw, 5.25rem); /* H1, 84 at 1440 */
+  --fs-fact: clamp(5rem, 3rem + 9vw, 10rem); /* one big fact per block */
+  --lh-tight: 1.04;
+  --lh-head: 1.1;
+  --lh-body: 1.55;
+  --track-display: -0.02em;
+
+  /* Space (4/8 scale) */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2.5rem; --s-7: 4rem; --s-8: 6rem; --s-9: 9rem;
+  --space: clamp(1.25rem, 5vw, 5rem); /* page gutters 20 → 80 */
+  --container: 1200px;
+  --gutter: 1.5rem;
+  --section-gap: clamp(4rem, 2.5rem + 4vw, 6rem);
+  --header-h: 56px;
+
+  /* Month ruler geometry: a narrow "3 days" lead-in, then six equal month tracks */
+  --ruler-lead: 10%;
+  --ruler-month: 15%;
+
+  /* Shape */
+  --radius: 6px;
+  --radius-bar: 2px;
+  --tap: 44px;
+  --btn-h: 52px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --dur: 600ms;
+  --dur-fast: 120ms;
+  --dur-ui: 220ms;
+  --dur-split: 320ms;
+}
+
+@media (min-width: 1024px) {
+  :root { --header-h: 80px; }
+}

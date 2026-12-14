@@ -1,0 +1,28 @@
+---
+// #vstup — the first tick of the ruler, enlarged: 3 free days, five intro courses, no outdated dates.
+import Section from "./Section.astro";
+import Button from "./Button.astro";
+import { introCourses, sales, viber } from "../data/site";
+---
+<Section id="vstup" class="section vstup" rec="UX-R004">
+  <div class="container vstup__grid">
+    <div class="vstup__fact" aria-hidden="true">
+      <p class="vstup__num">3&nbsp;дні</p>
+      <div class="vstup__days" data-reveal>
+        <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span>
+      </div>
+    </div>
+    <div class="vstup__body">
+      <h2 class="section__title">Спробуйте професію безкоштовно</h2>
+      <p class="section__intro">Вступний курс триває три дні і нічого не коштує. Так легше зрозуміти, чи підходить напрям, ще до оплати.</p>
+      <ul class="vstup__list" role="list">
+        {introCourses.map((c) => <li><h3 class="vstup__course">{c}</h3></li>)}
+      </ul>
+      <p class="vstup__note">Найближчий старт уточнюйте в менеджера.</p>
+      <div class="vstup__actions">
+        <Button href={sales.tel} icon="phone">Записатися телефоном</Button>
+        <Button href={viber} variant="secondary" icon="chat">Записатися у Viber</Button>
+      </div>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,65 @@
+---
+// #kontakty — the dark block: the path really starts with the phone number. City tabs (ARIA tabs with scripts,
+// three stacked panels without). Support and corporate lines underneath.
+import Section from "./Section.astro";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+import { cities, sales, viber, mailSupport, mailPartners } from "../data/site";
+---
+<Section id="kontakty" class="section contacts on-dark" rec="UX-R002,UX-R005,S-R007">
+  <div class="container">
+    <div class="contacts__top">
+      <h2 class="section__title contacts__title">Міста і контакти</h2>
+      <p class="contacts__hint">Відділ продажу для Львова, Києва і Харкова</p>
+      <a class="contacts__phone" href={sales.tel}>{sales.label}</a>
+      <div class="contacts__actions">
+        <Button href={sales.tel} variant="on-dark" icon="phone">Подзвонити</Button>
+        <Button href={viber} variant="on-dark-secondary" icon="chat">Написати у Viber</Button>
+      </div>
+    </div>
+
+    <div class="tabs" data-tabs>
+      <div class="tabs__list" role="tablist" aria-label="Міста">
+        {cities.map((c, i) => (
+          <button class="tabs__tab" type="button" role="tab" id={`tab-${c.id}`} aria-controls={`panel-${c.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{c.name}</button>
+        ))}
+        <span class="tabs__line" data-tab-line aria-hidden="true"></span>
+      </div>
+      {cities.map((c) => (
+        <div class="tabs__panel" role="tabpanel" id={`panel-${c.id}`} aria-labelledby={`tab-${c.id}`} tabindex="0">
+          <h3 class="city__name">{c.name}</h3>
+          <dl class="city">
+            <div class="city__row">
+              <dt>Адреса</dt>
+              <dd>
+                <span class="city__address">{c.address}</span>
+                {c.addressNote && <span class="city__note">{c.addressNote}</span>}
+              </dd>
+            </div>
+            <div class="city__row">
+              <dt>Формат</dt>
+              <dd>{c.format}</dd>
+            </div>
+            {c.rows.map((r) => (
+              <div class="city__row">
+                <dt>{r.label}</dt>
+                <dd>{r.href ? <a class="city__link" href={r.href} rel={r.href.startsWith("http") ? "noopener" : undefined} target={r.href.startsWith("http") ? "_blank" : undefined}>{r.text}</a> : r.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+
+    <dl class="contacts__lines">
+      <div class="contacts__line">
+        <dt>Підтримка студентів</dt>
+        <dd><a class="city__link" href={`mailto:${mailSupport}`}><Icon name="mail" size={18} /><span>{mailSupport}</span></a></dd>
+      </div>
+      <div class="contacts__line">
+        <dt>Для компаній: корпоративне навчання, реклама, партнерство</dt>
+        <dd><a class="city__link" href={`mailto:${mailPartners}`}><Icon name="mail" size={18} /><span>{mailPartners}</span></a></dd>
+      </div>
+    </dl>
+  </div>
+</Section>

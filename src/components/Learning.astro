@@ -1,0 +1,46 @@
+---
+// #navchannya — the finish line (80% in the final test), the employment-help threshold, groups, payment in 2 or 4 parts.
+import Section from "./Section.astro";
+import Button from "./Button.astro";
+import { sales } from "../data/site";
+---
+<Section id="navchannya" class="section learning" rec="UX-R007,G-R006">
+  <div class="container">
+    <h2 class="section__title">Умови навчання без дрібного шрифту</h2>
+
+    <dl class="terms">
+      <div class="terms__row terms__row--finish">
+        <dt class="terms__fact">80%</dt>
+        <dd>
+          <p class="terms__lead">Сертифікат</p>
+          <p class="muted">Видаємо, якщо фінальний тест складено щонайменше на 80%.</p>
+        </dd>
+      </div>
+      <div class="terms__row">
+        <dt class="terms__fact terms__fact--word">Pre-intermediate <span class="terms__plus">і 80% у фінальному тесті</span></dt>
+        <dd>
+          <p class="terms__lead">Допомога з працевлаштуванням</p>
+          <p class="muted">Від 80% у фінальному тесті та англійська не нижче рівня Pre-intermediate.</p>
+        </dd>
+      </div>
+      <div class="terms__row">
+        <dt class="terms__fact">до 5 або 10</dt>
+        <dd>
+          <p class="terms__lead">Людей у групі</p>
+          <p class="muted">Зазвичай до 5 або до 10 студентів. В акційних групах — до 15, мінімум — 3.</p>
+        </dd>
+      </div>
+      <div class="terms__row">
+        <dt class="terms__fact">2 або 4</dt>
+        <dd>
+          <p class="terms__lead">Оплата частинами</p>
+          <p class="muted">Програму можна оплатити двома або чотирма платежами.</p>
+          <p class="muted">Вартість програми назве менеджер.</p>
+          <div class="terms__action">
+            <Button href={sales.tel} icon="phone">Дізнатися вартість</Button>
+          </div>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</Section>

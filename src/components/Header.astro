@@ -1,0 +1,52 @@
+---
+// Light header: logo → #top, four anchors, «Розклад» (future page), «Дітям» (external), phone as text, Viber.
+// < 1024 px: logo, call icon, burger. Without scripts the menu stays open under the logo (content visible).
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { sales, viber } from "../data/site";
+
+const anchors = [
+  { href: "#profesii", label: "Професії" },
+  { href: "#vstup", label: "Безкоштовний старт" },
+  { href: "#navchannya", label: "Як навчаємось" },
+  { href: "#kontakty", label: "Контакти" },
+];
+---
+<header class="header" data-rec="UX-R001,UX-R005" data-header>
+  <div class="container header__bar">
+    <Logo class="header__logo" />
+    <a class="header__call" href={sales.tel} aria-label={`Подзвонити ${sales.label}`}>
+      <Icon name="phone" size={22} />
+    </a>
+    <button class="header__burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <Icon name="menu" size={24} class="header__burger-open" />
+      <Icon name="close" size={24} class="header__burger-close" />
+      <span class="visually-hidden">Меню</span>
+    </button>
+    <div class="header__menu" id="menu" data-menu>
+      <nav class="nav" aria-label="Головне меню">
+        <ul class="nav__list" role="list">
+          {anchors.map((a) => (
+            <li><a class="nav__link" href={a.href} data-menu-link>{a.label}</a></li>
+          ))}
+          <li><FutureLink note="Розділ у розробці" class="nav__link nav__future">Розклад</FutureLink></li>
+          <li>
+            <a class="nav__link nav__ext" href="https://lgs-kids.com/" rel="noopener" target="_blank">
+              <span>Дітям</span>
+              <Icon name="external" size={16} />
+              <span class="visually-hidden">(нова вкладка)</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <div class="header__contact">
+        <a class="header__phone" href={sales.tel}>{sales.label}</a>
+        <a class="btn btn--secondary btn--small" href={viber}>
+          <Icon name="chat" size={18} />
+          <span>Viber</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>

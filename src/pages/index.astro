@@ -1,0 +1,64 @@
+---
+// Homepage of Logos IT Academy — design/concept.md §8 (the only page of the redesign before client approval).
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Programs from "../components/Programs.astro";
+import FreeStart from "../components/FreeStart.astro";
+import Learning from "../components/Learning.astro";
+import OtherDirections from "../components/OtherDirections.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { SITE_URL, brand, sales, mailSupport, programs } from "../data/site";
+
+const title = "IT-курси з нуля у Львові, Києві, Харкові | Logos IT Academy";
+const description = "Курси програмування, тестування, дизайну, маркетингу та IT HR для дорослих: 8 програм на 3–6 місяців, безкоштовний вступний курс, оплата частинами. З 2011 року.";
+
+const org = {
+  "@type": "EducationalOrganization",
+  "@id": `${SITE_URL}#org`,
+  name: brand.name,
+  url: SITE_URL,
+  logo: new URL("/logo-logos-it-academy.svg", SITE_URL).href,
+  foundingDate: String(brand.since),
+  telephone: sales.e164,
+  email: mailSupport,
+  areaServed: ["Львів", "Київ", "Харків"],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Еспланадна 20, 8 поверх, офіс 810",
+    addressLocality: "Київ",
+    addressCountry: "UA",
+  },
+};
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    org,
+    { "@type": "WebSite", "@id": `${SITE_URL}#website`, url: SITE_URL, name: brand.name, inLanguage: "uk", publisher: { "@id": `${SITE_URL}#org` } },
+    {
+      "@type": "ItemList",
+      name: "Комплексні програми",
+      itemListElement: programs.filter((p) => p.iso).map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: { "@type": "Course", name: p.name, description: `Комплексна програма ${p.name}: ${p.iso?.slice(1, 2)} міс.`, inLanguage: "uk", provider: { "@id": `${SITE_URL}#org` }, timeRequired: p.iso },
+      })),
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description} canonical={SITE_URL}>
+  <script slot="head" type="application/ld+json" data-rec="SEO-R005,S-R012" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Programs />
+  <FreeStart />
+  <Learning />
+  <OtherDirections />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+  <script src="../scripts/ui.ts"></script>
+</Base>

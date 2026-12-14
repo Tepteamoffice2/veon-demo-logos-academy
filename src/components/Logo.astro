@@ -1,0 +1,9 @@
+---
+// Original client logo (C-022, Logo_Logos_IT_1_copy.svg from the client's site), unchanged. Leads to the top of the page.
+interface Props { class?: string; height?: number }
+const { class: cls, height = 40 } = Astro.props;
+const width = Math.round((height * 180) / 50);
+---
+<a href="#top" class:list={["logo", cls]}>
+  <img src="/logo-logos-it-academy.svg" width={width} height={height} alt="Logos IT Academy — на початок сторінки" data-rec="SPD-R004" />
+</a>

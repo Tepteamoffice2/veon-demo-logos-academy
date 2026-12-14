@@ -1,0 +1,9 @@
+---
+// Sticky call bar for phones (< 768 px): appears after the first screen, hides over #kontakty (scripts only).
+import Button from "./Button.astro";
+import { sales, viber } from "../data/site";
+---
+<div class="callbar" data-callbar data-rec="UX-R006,G-R003" inert>
+  <Button href={sales.tel} icon="phone" class="callbar__btn">Подзвонити</Button>
+  <Button href={viber} variant="secondary" icon="chat" class="callbar__btn">Viber</Button>
+</div>

@@ -1,0 +1,19 @@
+---
+// One button component for every call to action. Variants follow concept.md §8.12.
+import Icon from "./Icon.astro";
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary" | "on-dark" | "on-dark-secondary";
+  icon?: "phone" | "chat" | "send" | "mail";
+  wide?: boolean;
+  class?: string;
+  rel?: string;
+  target?: string;
+  [key: `data-${string}`]: string | undefined;
+}
+const { href, variant = "primary", icon, wide, class: cls, rel, target, ...rest } = Astro.props;
+---
+<a href={href} rel={rel} target={target} class:list={["btn", `btn--${variant}`, { "btn--wide": wide }, cls]} {...rest}>
+  {icon && <Icon name={icon} size={20} />}
+  <span><slot /></span>
+</a>
